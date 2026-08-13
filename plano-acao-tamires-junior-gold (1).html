@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Ação Inicial — Tamires e Júnior</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+  --navy:#1E2761; --navy-deep:#141A45; --bg-dark:#0A0C1A;
+  --bg-surface:#12152C; --bg-elevated:#171B38;
+  --gold:#C9A84C; --gold-light:#F0C96E;
+  --text-primary:#F2F1EC; --text-secondary:#B8BAC9; --text-muted:#5C6079;
+  --border:#242A52;
+  --danger:#E8615A; --warning:#D9A441; --info:#6C93D9; --success:#5FC9A0;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg-dark); color:var(--text-secondary);
+  font-family:'DM Sans',sans-serif; font-weight:400; line-height:1.6;
+}
+
+/* ---------- PASSWORD GATE ---------- */
+#gate{
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 50% 20%, #151A3C 0%, #0A0C1A 65%);
+  padding:24px;
+}
+.gate-card{
+  max-width:380px; width:100%; text-align:center;
+  background:var(--bg-surface); border:1px solid var(--border);
+  border-radius:14px; padding:44px 32px;
+}
+.gate-brand{
+  font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:22px; font-weight:500;
+}
+.gate-title{
+  font-family:'Playfair Display',serif; font-size:26px; color:var(--text-primary);
+  margin:0 0 8px;
+}
+.gate-sub{font-size:13px; color:var(--text-muted); margin:0 0 26px;}
+#gate-input{
+  width:100%; padding:13px 16px; border-radius:8px;
+  background:var(--bg-elevated); border:1px solid var(--border);
+  color:var(--text-primary); font-size:14px; font-family:'DM Sans',sans-serif;
+  margin-bottom:14px; outline:none; text-align:center; letter-spacing:0.04em;
+}
+#gate-input:focus{border-color:var(--gold);}
+#gate-btn{
+  width:100%; padding:13px; border-radius:8px; border:none;
+  background:var(--gold); color:#171B38; font-weight:600; font-size:14px;
+  cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.02em;
+}
+#gate-btn:hover{background:var(--gold-light);}
+#gate-error{color:var(--danger); font-size:12px; margin-top:12px; min-height:16px;}
+
+/* ---------- REPORT ---------- */
+#report{display:none; max-width:760px; margin:0 auto;}
+
+.brand-tag{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:11px; font-weight:500; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--gold);
+  border:1px solid rgba(201,168,76,0.35); padding:5px 13px;
+  border-radius:20px; background:rgba(201,168,76,0.06);
+  margin-bottom:26px;
+}
+.brand-dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
+
+.cover{
+  background:linear-gradient(160deg, var(--navy-deep) 0%, var(--bg-dark) 75%);
+  border-bottom:1px solid var(--border);
+  padding:50px 40px 42px; position:relative; overflow:hidden;
+}
+.cover::before{
+  content:''; position:absolute; top:-100px; right:-100px;
+  width:320px; height:320px; border-radius:50%;
+  background:radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%);
+}
+.cover-period{font-size:12px; color:var(--text-muted); margin:0 0 10px; letter-spacing:0.04em;}
+.cover-name{
+  font-family:'Playfair Display',serif; font-size:38px; font-weight:600;
+  color:var(--text-primary); margin:0 0 20px; line-height:1.15;
+}
+.cover-quote{
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:18px; color:var(--gold-light); line-height:1.6;
+  border-left:2px solid var(--gold); padding-left:20px; margin:0;
+}
+
+.section{padding:38px 40px; border-bottom:1px solid #161A38;}
+.section-label{
+  font-size:10px; font-weight:600; letter-spacing:0.14em;
+  text-transform:uppercase; color:var(--gold);
+  display:flex; align-items:center; gap:10px; margin-bottom:20px;
+}
+.section-label::after{content:''; flex:1; height:1px; background:var(--border);}
+.section-title{
+  font-family:'Playfair Display',serif; font-size:23px;
+  color:var(--text-primary); margin:0 0 8px; font-weight:600;
+}
+.section-subtitle{font-size:14px; color:var(--text-muted); margin:0 0 28px; line-height:1.6;}
+
+.diag-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:20px;}
+.diag-item{background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:16px;}
+.diag-item-label{font-size:11px; color:var(--gold); font-weight:600; margin:0 0 6px; text-transform:uppercase; letter-spacing:0.05em;}
+.diag-item-val{font-size:14px; color:#DCDCE4; margin:0; line-height:1.55;}
+@media(max-width:560px){.diag-grid{grid-template-columns:1fr;}}
+
+.alert-box{border-radius:10px; padding:18px 20px; display:flex; gap:14px; margin-bottom:16px;}
+.alert-box.danger{background:rgba(232,97,90,0.07); border:1px solid rgba(232,97,90,0.25);}
+.alert-box.info{background:rgba(108,147,217,0.07); border:1px solid rgba(108,147,217,0.25);}
+.alert-box.warning{background:rgba(217,164,65,0.07); border:1px solid rgba(217,164,65,0.25);}
+.alert-title{font-size:13px; font-weight:600; margin:0 0 4px;}
+.alert-box.danger .alert-title{color:var(--danger);}
+.alert-box.info .alert-title{color:var(--info);}
+.alert-box.warning .alert-title{color:var(--warning);}
+.alert-text{font-size:14px; line-height:1.6; margin:0; color:var(--text-secondary);}
+.alert-icon{font-size:18px; line-height:1;}
+
+.metrics-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px;}
+.metric-card{background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:16px;}
+.metric-label{font-size:11px; color:var(--gold); font-weight:600; letter-spacing:0.05em; margin:0 0 8px; text-transform:uppercase;}
+.metric-value{font-size:22px; font-weight:600; color:var(--text-primary); margin:0 0 4px; line-height:1; font-family:'Playfair Display',serif;}
+.metric-delta{font-size:12px; margin:0; color:var(--text-muted);}
+.metric-delta.warn{color:var(--warning);}
+@media(max-width:560px){.metrics-grid{grid-template-columns:1fr;}}
+
+.action-item{display:flex; gap:14px; padding:18px 0; border-bottom:1px solid #161A38;}
+.action-item:last-child{border-bottom:none;}
+.action-num{
+  width:28px; height:28px; border-radius:50%;
+  background:rgba(201,168,76,0.10); border:1px solid rgba(201,168,76,0.35);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:600; color:var(--gold); flex-shrink:0;
+}
+.action-what{font-size:14px; font-weight:600; color:#E8E8EE; margin:0 0 4px;}
+.action-why{font-size:13px; color:var(--text-muted); margin:0 0 6px; line-height:1.55;}
+.action-when{font-size:11px; color:var(--gold); font-weight:600; text-transform:uppercase; letter-spacing:0.04em;}
+
+.goal-row{margin-bottom:18px;}
+.goal-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+.goal-name{font-size:13px; color:#E8E8EE; font-weight:500;}
+.progress-tag{font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; margin-left:8px;}
+.progress-tag.essencial{background:rgba(95,201,160,0.12); color:var(--success);}
+.progress-tag.desejo{background:rgba(108,147,217,0.12); color:var(--info);}
+.progress-tag.sonho{background:rgba(201,168,76,0.14); color:var(--gold);}
+.goal-vals{font-size:12px; color:var(--text-muted); font-family:'DM Sans',monospace;}
+.progress-bar-bg{height:6px; background:var(--bg-elevated); border-radius:99px; overflow:hidden;}
+.progress-bar-fill{height:100%; border-radius:99px; background:var(--success);}
+.progress-bar-fill.desejo{background:var(--info);}
+.progress-bar-fill.sonho{background:var(--gold);}
+
+.chart-card{background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:16px;}
+.chart-legend{display:flex; gap:20px; margin-top:12px; font-size:12px; color:var(--text-muted);}
+.legend-dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px;}
+
+.pending-box{background:rgba(217,164,65,0.05); border:1px dashed rgba(217,164,65,0.3); border-radius:10px; padding:14px 16px; font-size:13px; color:#CBB98A; margin-top:6px;}
+
+.closing{background:#070812; padding:44px 40px; text-align:center; border-top:1px solid var(--border);}
+.closing-quote{
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:21px; color:#D6D6DE; line-height:1.6;
+  max-width:500px; margin:0 auto 22px;
+}
+.closing-quote em{color:var(--gold-light); font-style:italic;}
+.cta-btn{
+  background:rgba(201,168,76,0.12); color:var(--gold-light); border:1px solid rgba(201,168,76,0.4);
+  padding:13px 28px; border-radius:30px; font-family:'DM Sans',sans-serif;
+  font-size:13px; font-weight:600; cursor:pointer; letter-spacing:0.02em;
+  transition:all 0.2s;
+}
+.cta-btn:hover{background:rgba(201,168,76,0.2);}
+.signature{margin-top:28px; font-size:13px; color:var(--text-muted); letter-spacing:0.03em; line-height:1.7;}
+.signature-name{color:var(--gold); font-weight:600; font-size:15px;}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-brand">Grão · Grupo Primo</div>
+    <h1 class="gate-title">Plano de Ação</h1>
+    <p class="gate-sub">Conteúdo confidencial de Tamires e Júnior</p>
+    <input type="password" id="gate-input" placeholder="Senha de acesso" autocomplete="off">
+    <button id="gate-btn" onclick="checkPassword()">Acessar plano</button>
+    <p id="gate-error"></p>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="report">
+
+  <div class="section" style="border-bottom:none; padding-bottom:0;">
+    <div class="brand-tag"><span class="brand-dot"></span>GRÃO · GRUPO PRIMO</div>
+  </div>
+
+  <div class="cover">
+    <p class="cover-period">Plano de Ação Inicial · Agosto 2026</p>
+    <h1 class="cover-name">Tamires &amp; Júnior</h1>
+    <p class="cover-quote">"Vocês têm dois filhos pequenos, uma oficina que cresce e uma vida cheia — este plano existe para que o dinheiro trabalhe junto com vocês, não para atrapalhar."</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Diagnóstico</div>
+    <h2 class="section-title">Onde vocês estão hoje</h2>
+    <p class="section-subtitle">Com base no formulário que vocês preencheram e na nossa primeira conversa, este é o retrato honesto do ponto de partida.</p>
+
+    <div class="diag-grid">
+      <div class="diag-item">
+        <p class="diag-item-label">Controle financeiro</p>
+        <p class="diag-item-val">Vocês mesmos descreveram como "desorganizado" — e o maior desafio apontado foi separar as contas da oficina (PJ) das contas pessoais (CPF).</p>
+      </div>
+      <div class="diag-item">
+        <p class="diag-item-label">Perfil de investidor</p>
+        <p class="diag-item-val">Conservador. Hoje 100% em renda fixa (CDI), sem estratégia — "aplico o que sobra e retiro o que preciso para pagar as contas".</p>
+      </div>
+      <div class="diag-item">
+        <p class="diag-item-label">Objetivo declarado</p>
+        <p class="diag-item-val">Liberdade financeira para a aposentadoria em 10 anos, com renda de R$ 12.000/mês.</p>
+      </div>
+      <div class="diag-item">
+        <p class="diag-item-label">Patrimônio</p>
+        <p class="diag-item-val">Casa financiada, carros, motos e a oficina — patrimônio real, mas concentrado em bens de uso próprio, não em ativos que geram renda.</p>
+      </div>
+    </div>
+
+    <div class="alert-box danger">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <p class="alert-title">Sem reserva de emergência agora</p>
+        <p class="alert-text">Vocês já tiveram reserva de emergência antes — hoje estão sem, e foi um dos motivos que trouxe vocês até aqui. Isso é prioridade número um.</p>
+      </div>
+    </div>
+
+    <div class="alert-box warning">
+      <span class="alert-icon">🛡️</span>
+      <div>
+        <p class="alert-title">Proteção patrimonial inexistente</p>
+        <p class="alert-text">Hoje, se algo impedir Júnior ou Tamires de trabalhar, a única rede de proteção é o INSS via pró-labore. Para uma família com dois filhos pequenos e uma renda que depende do negócio próprio, isso é um risco real a ser endereçado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Primeira etapa</div>
+    <h2 class="section-title">O que já mapeamos juntos</h2>
+    <p class="section-subtitle">Na nossa primeira reunião, colhemos as informações essenciais para começar a construir a estratégia de vocês.</p>
+
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div>
+        <p class="action-what">Levantamento completo do patrimônio</p>
+        <p class="action-why">Veículos, casa, milhas e investimentos mapeados — patrimônio em bens móveis de aproximadamente R$ 232 mil.</p>
+        <p class="action-when">Concluído</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div>
+        <p class="action-what">Projetos de curto prazo definidos</p>
+        <p class="action-why">Viagem em família, manutenção da casa e aniversários dos filhos — cada um com valor e prazo próprios.</p>
+        <p class="action-when">Concluído</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div>
+        <p class="action-what">Meta de independência financeira alinhada</p>
+        <p class="action-why">10 anos, renda de R$ 12.000/mês — visão conservadora, corrigida pela inflação.</p>
+        <p class="action-when">Concluído</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div>
+        <p class="action-what">Classificação do orçamento</p>
+        <p class="action-why">Lançamentos ainda precisam ser validados — parte deles está misturando gastos da oficina com gastos pessoais.</p>
+        <p class="action-when">Em andamento — com vocês</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">5</div>
+      <div>
+        <p class="action-what">Diversificar além do fundo Sicredi</p>
+        <p class="action-why">Saída do fundo com retorno abaixo do CDI — realocado para Tesouro Selic e Tesouro Reserva no Banco do Brasil, com mais liquidez e sem taxa de administração.</p>
+        <p class="action-when">Concluído</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Números atuais</div>
+    <h2 class="section-title">Onde estamos agora</h2>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <p class="metric-label">Patrimônio em bens móveis</p>
+        <p class="metric-value">R$ 232 mil</p>
+        <p class="metric-delta">veículos e motos</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Capacidade de investimento</p>
+        <p class="metric-value">R$ 5.000/mês</p>
+        <p class="metric-delta warn">meta é ampliar</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Financiamento da casa</p>
+        <p class="metric-value">R$ 680/mês</p>
+        <p class="metric-delta">241 parcelas restantes</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Financiamento do carro</p>
+        <p class="metric-value">R$ 740/mês</p>
+        <p class="metric-delta">6 parcelas restantes</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Patrimônio projetado</p>
+        <p class="metric-value">22%</p>
+        <p class="metric-delta warn">do necessário para a independência</p>
+      </div>
+    </div>
+    <div class="pending-box">Renda média, gastos e reserva de emergência ainda em validação — números finais chegam assim que o orçamento for fechado com vocês.</div>
+
+    <div style="margin-top:28px;">
+      <div class="goal-row">
+        <div class="goal-head">
+          <span class="goal-name">Viagem em família <span class="progress-tag desejo">Desejo</span></span>
+          <span class="goal-vals">R$ 0 / R$ 5.000</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill desejo" style="width:2%"></div></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-head">
+          <span class="goal-name">Manutenção da casa <span class="progress-tag essencial">Essencial</span></span>
+          <span class="goal-vals">R$ 0 / R$ 4.000</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:2%"></div></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-head">
+          <span class="goal-name">Aniversário dos filhos <span class="progress-tag desejo">Desejo</span></span>
+          <span class="goal-vals">R$ 0 / R$ 6.000</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill desejo" style="width:2%"></div></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-head">
+          <span class="goal-name">Independência financeira <span class="progress-tag sonho">Sonho</span></span>
+          <span class="goal-vals">22% do caminho</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill sonho" style="width:22%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Leitura estratégica</div>
+    <h2 class="section-title">O que mais importa agora</h2>
+    <p class="section-subtitle">Vocês mesmos identificaram o ponto certo: separar a vida financeira da oficina da vida financeira da família. É esse o fio condutor dos próximos passos.</p>
+
+    <div class="alert-box info">
+      <span class="alert-icon">💡</span>
+      <div>
+        <p class="alert-title">Hoje: reativo. O objetivo: intencional.</p>
+        <p class="alert-text">Hoje o dinheiro entra e sai sem destino definido — "aplico o que sobra e retiro o que preciso". A proposta é o oposto: cada real com um propósito claro, seja reserva, projeto ou independência.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Simulação</div>
+    <h2 class="section-title">O impacto de aumentar o aporte</h2>
+    <p class="section-subtitle">Uma pequena mudança no aporte mensal, mantida por 10 anos, muda bastante o resultado final. Premissa: 4% real ao ano acima da inflação — visão conservadora.</p>
+
+    <div class="chart-card">
+      <canvas id="chartAporte" height="220"></canvas>
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:#5C6079"></span>Ritmo atual — R$ 5.000/mês</span>
+        <span><span class="legend-dot" style="background:#C9A84C"></span>Ritmo ampliado — R$ 7.000/mês</span>
+      </div>
+    </div>
+    <div class="pending-box">Esta é uma simulação isolada de aportes financeiros — não inclui o patrimônio já existente nem a renda da oficina trabalhando junto. A projeção completa de independência financeira, com o modelo completo, chega na 3ª reunião.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Plano de ação</div>
+    <h2 class="section-title">Próximos passos</h2>
+
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div>
+        <p class="action-what">Fechar o orçamento e calcular a reserva de emergência</p>
+        <p class="action-why">Base de tudo o que vem depois — sem isso, qualquer estratégia fica no ar.</p>
+        <p class="action-when">Até a próxima reunião</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div>
+        <p class="action-what">Separar o fluxo financeiro da oficina do fluxo pessoal</p>
+        <p class="action-why">O maior desafio apontado por vocês — vai trazer clareza real sobre quanto sobra de fato para a família.</p>
+        <p class="action-when">Próximas semanas</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div>
+        <p class="action-what">Estruturar as três caixas de projeto</p>
+        <p class="action-why">Viagem, manutenção da casa e aniversários — cada um com seu próprio "cofre" dentro da carteira.</p>
+        <p class="action-when">Reunião 3</p>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div>
+        <p class="action-what">Avaliar proteção patrimonial da família</p>
+        <p class="action-why">Hoje a única rede é o INSS via pró-labore — com dois filhos pequenos, vale estruturar uma proteção real.</p>
+        <p class="action-when">Próximas reuniões</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p class="closing-quote">Cada passo que vocês derem agora — <em>separar, organizar, proteger</em> — é um passo a menos de distância dos dez anos que vocês mesmos escolheram.</p>
+    <p class="signature"><span class="signature-name">Matheus Melo</span><br>Planejador Financeiro Pessoal · Grão | Grupo Primo<br>Master Planner · Metodologia CFP® · Objetivo → Estratégia → Produto</p>
+  </div>
+
+</div>
+
+<script>
+const PASSWORD = "tamires2026";
+
+function checkPassword(){
+  const val = document.getElementById('gate-input').value.trim().toLowerCase();
+  const err = document.getElementById('gate-error');
+  if(val === PASSWORD){
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('report').style.display = 'block';
+    loadChartJs();
+  } else {
+    err.textContent = 'Senha incorreta. Tente novamente.';
+  }
+}
+document.getElementById('gate-input').addEventListener('keydown', function(e){
+  if(e.key === 'Enter') checkPassword();
+});
+
+function loadChartJs(){
+  const script = document.createElement('script');
+  script.src = "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js";
+  script.onload = initChart;
+  document.body.appendChild(script);
+}
+
+function initChart(){
+  const ctx = document.getElementById('chartAporte').getContext('2d');
+  const years = [0,1,2,3,4,5,6,7,8,9,10];
+  function fv(pmt, yrs){
+    const r = Math.pow(1.04, 1/12) - 1;
+    const n = yrs*12;
+    if(n===0) return 0;
+    return pmt * ((Math.pow(1+r, n) - 1) / r);
+  }
+  const atual = years.map(y => Math.round(fv(5000, y)));
+  const ampliado = years.map(y => Math.round(fv(7000, y)));
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: years.map(y => 'Ano ' + y),
+      datasets: [
+        {
+          label: 'R$ 5.000/mês',
+          data: atual,
+          borderColor: '#5C6079',
+          backgroundColor: 'rgba(92,96,121,0.08)',
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+          fill: true
+        },
+        {
+          label: 'R$ 7.000/mês',
+          data: ampliado,
+          borderColor: '#C9A84C',
+          backgroundColor: 'rgba(201,168,76,0.12)',
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: '#161A38' }, ticks: { color: '#5C6079', font:{family:"'DM Sans'", size:10} } },
+        y: {
+          grid: { color: '#161A38' },
+          ticks: {
+            color: '#5C6079', font:{family:"'DM Sans'", size:10},
+            callback: (v) => 'R$ ' + (v/1000).toFixed(0) + 'k'
+          }
+        }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
